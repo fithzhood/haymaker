@@ -1,4 +1,4 @@
-/* Sganassone — figura: monta i pezzi dipinti sullo scheletro. Disegna in coordinate del lottatore (rivolto a destra). */
+/* Haymaker — figura: monta i pezzi dipinti sullo scheletro. Disegna in coordinate del lottatore (rivolto a destra). */
 (function () {
   const SG = window.SG, D = Math.PI / 180;
   const atl = {}, caric = src => new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = no; i.src = src; });

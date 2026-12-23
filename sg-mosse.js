@@ -1,4 +1,4 @@
-/* Sganassone — lottatori e mosse. Tempi in fotogrammi a 60 al secondo.
+/* Haymaker — lottatori e mosse. Tempi in fotogrammi a 60 al secondo.
    s = preparazione, a = attivi, r = recupero, d = danno, lv = 0 leggero 1 medio 2 pesante,
    lim = arto che colpisce, h = m (medio) b (basso) o (alto, si para in piedi). */
 (function (R) {

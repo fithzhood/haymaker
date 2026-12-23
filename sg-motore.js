@@ -1,4 +1,4 @@
-/* Sganassone — motore dell'incontro. Nessun disegno: gira anche in node per i collaudi.
+/* Haymaker — motore dell'incontro. Nessun disegno: gira anche in node per i collaudi.
    Ogni passo dura 1/60 di secondo. Gli eventi per grafica e suoni finiscono in I.eventi. */
 (function (R) {
   const SG = R.SG = R.SG || {};

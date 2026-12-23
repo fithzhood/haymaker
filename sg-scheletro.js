@@ -1,4 +1,4 @@
-/* Sganassone — scheletro: da una posa (numeri) ai punti del corpo. Matematica pura, gira anche in node.
+/* Haymaker — scheletro: da una posa (numeri) ai punti del corpo. Matematica pura, gira anche in node.
    Origine: a terra, sotto il lottatore. x avanti, y in giu'. Lunghezze in pixel di gioco. */
 (function (R) {
   const SG = R.SG = R.SG || {};

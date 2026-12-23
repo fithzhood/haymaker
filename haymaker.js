@@ -1,4 +1,4 @@
-/* Sganassone — ingresso: comandi (tastiera, gamepad, tocco), schermate, ciclo di gioco. */
+/* Haymaker — ingresso: comandi (tastiera, gamepad, tocco), schermate, ciclo di gioco. */
 (function () {
   const SG = window.SG, V = SG.V = ((document.currentScript && document.currentScript.src || '').match(/\?v=\d+/) || [''])[0], VERSIONE = (V.match(/\d+/) || ['dev'])[0];
   const $ = s => document.querySelector(s), ui = $('#ui'), tela = $('#tela'), ctx = tela.getContext('2d'), T = SG.T, L = SG.LOTTATORI, O = SG.ORDINE;
@@ -6,8 +6,8 @@
   if (V && /^http/.test(location.protocol)) fetch('versione.json?t=' + Date.now(), { cache: 'no-store' }).then(r => r.json()).then(j => { if (String(j.v) !== VERSIONE && sessionStorage.getItem('sg-rev') !== String(j.v)) { sessionStorage.setItem('sg-rev', j.v); location.replace(location.pathname + '?r=' + j.v); } }).catch(() => { });
 
   /* ---------- memoria ---------- */
-  let M = { liv: 3, a: 'brace', b: 'ida', finali: {} }; try { M = { ...M, ...JSON.parse(localStorage.getItem('sganassone') || '{}') }; } catch (e) { }
-  const salva = () => { try { localStorage.setItem('sganassone', JSON.stringify(M)); } catch (e) { } };
+  let M = { liv: 3, a: 'brace', b: 'ida', finali: {} }; try { M = { ...M, ...JSON.parse(localStorage.getItem('haymaker') || localStorage.getItem('sganassone') || '{}') }; } catch (e) { }
+  const salva = () => { try { localStorage.setItem('haymaker', JSON.stringify(M)); } catch (e) { } };
 
   /* ---------- palco ---------- */
   function misura() { const k = Math.min(innerWidth / 960, innerHeight / 540); $('#palco').style.transform = `scale(${k}) translate(-50%,-50%)`; const d = Math.min(2, Math.max(1, k * (devicePixelRatio || 1))); if (Math.abs((SG.scala || 0) - d) > .01) { SG.scala = d; tela.width = Math.round(960 * d); tela.height = Math.round(540 * d); } $("#tpausa").style.top = (innerHeight - 540 * k) / 2 + 68 * k + "px"; tasti(); }
@@ -101,7 +101,7 @@
   /* ---------- titolo ---------- */
   function titolo() {
     I = null; G = null; const due = !tocco || pads().length;
-    const e = schermata('titolo', `<div class="velo titolo"><h1 class="ink">Sganassone</h1><nav><button class="voce" data-a="gioca:arcade" data-su>Arcade</button><button class="voce" data-a="gioca:cpu">Versus CPU</button>${due ? '<button class="voce" data-a="gioca:due">Two Players</button>' : ''}<button class="voce" data-a="gioca:allen">Training</button></nav><div class="lato"><button class="voce" data-a="liv">Difficulty <small></small></button><button class="voce" data-a="suoni">Sound <small></small></button><button class="voce" data-a="gal">Endings <small>${Object.keys(M.finali).length} of 6</small></button><button class="voce" data-a="com">Controls</button></div><div class="ver">v${VERSIONE}</div></div>`,
+    const e = schermata('titolo', `<div class="velo titolo"><h1 class="ink">Haymaker</h1><nav><button class="voce" data-a="gioca:arcade" data-su>Arcade</button><button class="voce" data-a="gioca:cpu">Versus CPU</button>${due ? '<button class="voce" data-a="gioca:due">Two Players</button>' : ''}<button class="voce" data-a="gioca:allen">Training</button></nav><div class="lato"><button class="voce" data-a="liv">Difficulty <small></small></button><button class="voce" data-a="suoni">Sound <small></small></button><button class="voce" data-a="gal">Endings <small>${Object.keys(M.finali).length} of 6</small></button><button class="voce" data-a="com">Controls</button></div><div class="ver">v${VERSIONE}</div></div>`,
       { gioca: m => { schermo(); scelta(m); }, liv: () => { M.liv = M.liv % 7 + 1; salva(); agg(); }, suoni: () => { SG.suoni(!SG.suoniAccesi); agg(); }, gal: galleria, com: comandi });
     const agg = () => { e.querySelector('[data-a=liv] small').textContent = `${M.liv} · ${SG.LIVELLI[M.liv - 1]}`; e.querySelector('[data-a=suoni] small').textContent = SG.suoniAccesi ? 'on' : 'off'; }; agg();
   }

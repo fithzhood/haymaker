@@ -1,4 +1,4 @@
-/* Sganassone — pose. Ogni voce e' una differenza rispetto alla guardia del lottatore.
+/* Haymaker — pose. Ogni voce e' una differenza rispetto alla guardia del lottatore.
    Mani: [avanti, giu'] in lunghezze di braccio dalla spalla. Piedi: [avanti, su, gradi (punta giu' = +)]. */
 (function (R) {
   const SG = R.SG = R.SG || {};

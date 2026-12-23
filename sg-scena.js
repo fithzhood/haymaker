@@ -1,4 +1,4 @@
-/* Sganassone — scena: camera, arene, lottatori, effetti d'impatto, HUD. Spazio di gioco 960x540, suolo a y 478. */
+/* Haymaker — scena: camera, arene, lottatori, effetti d'impatto, HUD. Spazio di gioco 960x540, suolo a y 478. */
 (function () {
   const SG = window.SG, W = 960, H = 540, SU = 478, INK = '#17131c', CARTA = '#f3e6c8', ZAF = '#f2a51e', POM = '#d8352a', ZUC = '#3f78a8';
   const img = {}, r = Math.random, cl = (v, a, b) => Math.max(a, Math.min(b, v));

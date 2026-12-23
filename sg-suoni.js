@@ -1,8 +1,8 @@
-/* Sganassone — effetti sonori. Spenti di serie: si accendono solo se l'utente lo chiede. */
+/* Haymaker — effetti sonori. Spenti di serie: si accendono solo se l'utente lo chiede. */
 (function () {
   const SG = window.SG, N = ['leggero1', 'leggero2', 'medio1', 'medio2', 'forte1', 'forte2', 'forte3', 'parata1', 'parata2', 'legno', 'ferro', 'campana', 'vetro', 'vetro2', 'tonfo', 'schianto', 'passo', 'lama', 'stoffa', 'voce', 'scelta'];
   let ctx, usc, buf = {}, rum;
-  const leggi = () => { try { return localStorage.getItem('sganassone.suoni') === 'on'; } catch (e) { return false; } };
+  const leggi = () => { try { return localStorage.getItem('haymaker.suoni') === 'on'; } catch (e) { return false; } };
   SG.suoniAccesi = leggi();
   const avvia = async () => {
     if (ctx) { if (ctx.state === 'suspended') ctx.resume(); return; }
@@ -11,7 +11,7 @@
     rum = ctx.createBuffer(1, ctx.sampleRate, ctx.sampleRate); const d = rum.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
     for (const n of N) fetch('suoni/' + n + '.mp3' + SG.V).then(r => r.arrayBuffer()).then(a => ctx.decodeAudioData(a, b => { buf[n] = b; }, () => { })).catch(() => { });
   };
-  SG.suoni = on => { SG.suoniAccesi = on; try { localStorage.setItem('sganassone.suoni', on ? 'on' : 'off'); } catch (e) { } if (on) avvia(); };
+  SG.suoni = on => { SG.suoniAccesi = on; try { localStorage.setItem('haymaker.suoni', on ? 'on' : 'off'); } catch (e) { } if (on) avvia(); };
   addEventListener('pointerdown', () => { if (SG.suoniAccesi) avvia(); }); addEventListener('keydown', () => { if (SG.suoniAccesi) avvia(); });
   SG.suono = (n, v = 1, r = 1) => {
     if (!SG.suoniAccesi || !ctx || !buf[n]) return; const s = ctx.createBufferSource(), g = ctx.createGain(); s.buffer = buf[n]; s.playbackRate.value = r * (.95 + Math.random() * .1); g.gain.value = v; s.connect(g); g.connect(usc); s.start();

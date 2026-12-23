@@ -1,7 +1,7 @@
-/* Sganassone — endings, rivalries and game text (English) */
+/* Haymaker — endings, rivalries and game text (English) */
 (function () {
   const SG = window.SG;
-  SG.LIVELLI = ['Stroll', 'Easy', 'Normal', 'Tough', 'Hard', 'Brutal', 'Sganassone'];
+  SG.LIVELLI = ['Stroll', 'Easy', 'Normal', 'Tough', 'Hard', 'Brutal', 'Haymaker'];
   SG.FINALI = {
     brace: ['The championship belt weighed four kilos and two hundred grams. Brace put it on the scale twice, then lit the forge.', 'The village bell had been cracked for eleven years. It sounded like a bucket, and weddings made do with a van horn.', 'Gold is too soft for a bell. He added copper, tin and three nights of work.', 'Now it rings at noon and carries all the way to the river. Anyone who has fought him ducks at the first stroke.'],
     sestante: ['On prize night the sea rose three metres. An ocean liner lost its propellers off the lighthouse.', 'Sestante took the tug out without even changing. The cable kept slipping off the winch, so she strapped it down with the championship belt.', 'She brought fourteen hundred people into port, at four knots, against the tide.', 'The belt is still there, tight around the cable. She says no prize has ever been so handy.'],

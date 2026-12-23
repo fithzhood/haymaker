@@ -1,4 +1,4 @@
-/* Sganassone — avversario. Non conosce scorciatoie: gioca con gli stessi input del giocatore (direzioni e tasti),
+/* Haymaker — avversario. Non conosce scorciatoie: gioca con gli stessi input del giocatore (direzioni e tasti),
    e quello che sa dell'altro lo vede con un ritardo che dipende dal livello (1-7). */
 (function (R) {
   const SG = R.SG, T = SG.T, PP = [T.LP, T.MP, T.HP], KK = [T.LK, T.MK, T.HK];
